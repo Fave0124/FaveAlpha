@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Find Web3 creator briefs, ambassador programs, grants and jobs. Keep a personal list of applications and deadlines in your browser.">
+<meta name="theme-color" content="#090d18">
+<meta name="referrer" content="no-referrer">
+<title>FaveAlpha · Web3 opportunities</title>
+<style>
+:root{
+  color-scheme:dark; --base:#090d18; --panel:#111829; --edge:#273249; --muted:#a9b5cd;
+  --blue:#92b4ff; --aqua:#69e4d3; --soft:#192645; --white:#f5f8ff;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--white);margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{border:0;cursor:pointer;padding:0;background:none}
+button,a{transition:color .15s,background .15s,border-color .15s}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+[hidden]{display:none!important}
+svg{flex-shrink:0;display:block}
+.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{margin:0 auto;width:min(91%,1130px)}
+.row,.btn,.tabs,.chip,.square,.identity,.wordmark{display:flex;align-items:center;gap:10px}
+.between,header,footer{justify-content:space-between}
+header{height:78px;display:flex;align-items:center}
+.wordmark{font-size:23px;font-weight:760;letter-spacing:-1px;gap:8px}
+.wordmark b{font-weight:inherit;color:#91b4ff}
+.btn,.square{justify-content:center;min-height:44px;border-radius:12px;font-size:14px;font-weight:650;padding:0 16px;gap:7px}
+.btn{border:1px solid var(--edge);background:var(--panel)}
+.primary{border:1px solid #6893ff;background:#386bf0;color:white;box-shadow:inset 0 1px 0 #ffffff20}
+.btn:hover,.square:hover,.chip:hover{background:#21304d;color:#fff}
+.primary:hover{background:#285bde}
+.square{width:44px;flex-shrink:0;padding:0;color:var(--muted)}
+.banner{position:relative;isolation:isolate;overflow:hidden;border:1px solid #304674;background:linear-gradient(110deg,#14234b 5%,#102152 50%,#133279 110%);border-radius:23px;padding:35px 36px 36px}
+#art{position:absolute;right:0;top:0;width:58%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 35%);pointer-events:none}
+.eyebrow,.type{font-size:11px;letter-spacing:1.15px;font-weight:720;text-transform:uppercase}
+.eyebrow{color:#95e5ee;gap:8px}
+.eyebrow .i{width:16px;height:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(33px,4.3vw,54px);line-height:1.08;letter-spacing:-.05em;margin:13px 0 10px}
+.banner p{color:#c8d8fa;font-size:16px;max-width:62%}
+.tabs{border-bottom:1px solid var(--edge);gap:26px;margin:14px 0 22px}
+.tabs button{position:relative;display:flex;gap:8px;align-items:center;color:var(--muted);font-weight:600;padding:16px 0;font-size:15px}
+.tabs button[aria-pressed="true"]{color:#fff}
+.tabs button[aria-pressed="true"]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;background:#759bff;height:3px;border-radius:6px}
+.count{font-weight:600;font-size:12px;line-height:22px;min-width:22px;padding:0 6px;border-radius:7px;background:#1e293e;color:#bdcdea}
+[aria-pressed=true] .count{background:#213b76;color:#c2d5ff}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:16px}
+input,textarea,select{min-width:0;width:100%;padding:10px 12px;min-height:46px;border:1px solid #34425d;border-radius:11px;background:#0c1222;color:var(--white);font-size:16px}
+input::placeholder,textarea::placeholder{color:#8594b3}
+.search{position:relative;flex:1;max-width:390px;min-width:230px;color:#97a9c9}
+.search .i{position:absolute;top:14px;left:14px}
+.search input{padding-left:42px;background:#101728;border-color:#2a354c}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:0 15px;border-radius:22px;min-height:40px;font-size:14px;color:var(--muted);border:1px solid var(--edge);font-weight:550}
+.chip[aria-pressed=true]{border-color:#5271c3;background:#1e3565;color:#e1ecff}
+.sub{font-size:13px;color:var(--muted);line-height:1.5}
+#summary{margin:18px 0 14px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;min-width:0;padding:20px 20px 14px;background:linear-gradient(125deg,#131c30,#101728 76%);border:1px solid var(--edge);border-radius:18px;gap:14px}
+.card:hover{border-color:#3c5277}
+.card h2{font-size:19px;letter-spacing:-.52px;line-height:1.28;overflow-wrap:anywhere}
+.identity{gap:12px;min-width:0}
+.identity>div{min-width:0}
+.org{font-size:13px;font-weight:650;color:#e4edff;overflow-wrap:anywhere}
+.domain{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.avatar{width:42px;height:42px;flex-shrink:0;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-.6px;background:var(--tint);color:var(--ink);border:1px solid #ffffff0c}
+.peach{--tint:#382a24;--ink:#ffb886}
+.lilac{--tint:#2e2650;--ink:#c2a8ff}
+.ice{--tint:#192e55;--ink:#8eb5ff}
+.green{--tint:#123636;--ink:#72dfca}
+.card .square{margin:-5px -8px -5px 0}
+.saved,.saved:hover{color:var(--aqua)}
+.saved .i{fill:#69e4d333}
+.desc{font-size:14px;line-height:1.55;color:#adbcd6;margin-top:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+.base{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:1px solid var(--edge);padding-top:9px;flex-wrap:wrap}
+.base a,.textlink{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:14px;font-weight:650;min-height:37px}
+.base a:hover,.textlink:hover{text-decoration:underline}
+.base .i{width:16px;height:16px}
+.type{letter-spacing:.3px;text-transform:none;font-size:12px;border-radius:7px;padding:4px 9px;background:var(--tint);color:var(--ink)}
+.date{font-size:13px;color:var(--muted);gap:6px;overflow-wrap:anywhere}
+.date .i{width:16px;height:16px}
+.due{color:#ffc285}
+.status{font-size:13px;font-weight:600;color:var(--aqua)}
+#empty{padding:38px 16px;border:1px dashed #354666;border-radius:18px;text-align:center}
+#empty .btn{margin:19px auto 0}
+#empty h2{font-size:21px;letter-spacing:-.6px}
+#empty p{margin:7px auto 0;max-width:455px;font-size:15px;color:var(--muted)}
+footer{display:flex;gap:16px;align-items:center;border-top:1px solid var(--edge);margin:30px 0 0;padding:20px 0 calc(32px + env(safe-area-inset-bottom))}
+footer a{flex-shrink:0}
+#storage{background:#382a24;color:#ffd0a2;padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:16px}
+dialog{color:var(--white);background:var(--panel);border:1px solid #364466;border-radius:21px;width:min(480px,94vw);padding:22px;max-height:92vh;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#030716c9;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{letter-spacing:-.6px;font-size:22px}
+#close{margin:-6px -7px -6px 0}
+label{display:block;font-size:14px;font-weight:600;color:#d5e0f6;min-width:0}
+label span{font-weight:400;color:var(--muted)}
+label input,label select,label textarea{display:block;margin-top:5px;font-weight:400}
+textarea{resize:vertical;min-height:65px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields{display:grid;gap:13px;margin:17px 0}
+#saveItem{width:100%;min-height:48px;margin-top:6px}
+#remove{color:#ffacae;font-size:14px;margin:11px auto -3px;display:block;min-height:35px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));background:#e2efff;color:#0d1b36;font-weight:600;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 32px #0005;z-index:5;text-align:center;width:max-content;max-width:90vw}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{align-items:stretch;flex-direction:column;gap:13px}.search{max-width:none}.banner{padding:30px}}
+@media(max-width:660px){
+  .wrap{width:calc(100% - 32px)}header{height:68px}.wordmark{font-size:21px;gap:6px}.wordmark svg{width:30px}
+  #grid{grid-template-columns:minmax(0,1fr);gap:13px}.banner{padding:22px 19px;border-radius:18px}
+  h1{font-size:34px;max-width:225px;line-height:1.01;margin:13px 0 10px}.banner p{font-size:14px;max-width:67%;line-height:1.45}
+  #art{width:72%;right:-15%;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent 5%,#000 63%)}
+  .btn{padding:0 12px;font-size:14px}.tabs{margin:7px 0 16px;gap:22px}.tabs button{font-size:14px;gap:6px}
+  .chip{font-size:12.5px;padding:0 4px;min-height:40px;flex:1 1 auto;justify-content:center}.filters{flex-wrap:wrap;gap:6px;padding:4px 0}.filters::-webkit-scrollbar{display:none}
+  .tools{gap:8px}#summary{margin:12px 0;font-size:12.5px}.card{padding:17px 17px 11px;gap:13px}
+  footer{flex-direction:column;align-items:start;gap:6px}.base a{min-height:42px}
+  dialog{padding:18px}.eyebrow{font-size:10.5px}
+}
+@media(max-width:380px){.filters{gap:3px}.filters .chip{font-size:12px;padding:0 3px}.tabs{gap:16px}.tabs button{font-size:13px}.pair{grid-template-columns:1fr}.wordmark{font-size:19px}.banner h1{font-size:31px}.banner p{max-width:72%}#art{right:-20%}.card{padding-left:14px;padding-right:14px}.card .between{gap:5px}}
+/* Keep controls separated in older embedded browsers with no flex gap. */
+@supports not (inset:0){
+  .wordmark span,.btn svg,.identity>div,.tabs .count,.filters .chip+.chip,.date svg,.eyebrow svg,.base a svg,.textlink svg{margin-left:7px}
+  .date svg,.eyebrow svg,.btn svg{margin-left:0;margin-right:7px}
+  .tabs button+button{margin-left:21px}.tabs svg{margin-right:6px}
+  .card>div+div{padding-top:12px}.card .base{margin-top:12px;padding-top:8px}
+  @media(max-width:1000px){.filters{margin-top:12px}.filters .chip{margin-bottom:4px}.filters .chip+.chip{margin-left:4px}}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5z"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 16L17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM15 5l4 4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M16.4 7.6l-3.1 5.7-5.7 3.1 3.1-5.7z"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <div class="wordmark"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="#668fff" d="M2 5h33l-5 8H9zM7 16h21l-5 8H13zM12 27h10l-5 8z"/><path fill="#6af0d0" d="M2 5h11l5 8H8z"/></svg><span>Fave<b>Alpha</b></span></div>
+  <button type="button" id="add" class="btn primary"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add opportunity</button>
+</header>
+<main>
+  <section class="banner">
+    <svg id="art" aria-hidden="true" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wire" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#2260eb"/><stop offset=".5" stop-color="#77caff"/><stop offset="1" stop-color="#4270ff"/></linearGradient>
+        <radialGradient id="globe" cx=".32" cy=".24" r=".77"><stop stop-color="#326df9"/><stop offset=".73" stop-color="#173baf"/><stop offset="1" stop-color="#091a57"/></radialGradient>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#afcfff" opacity=".36"/></pattern>
+      </defs>
+      <rect width="600" height="220" fill="url(#dots)"/>
+      <g transform="translate(381 140) rotate(-24)">
+        <ellipse rx="260" ry="65" fill="none" stroke="#85a9fe" opacity=".5"/>
+        <circle r="126" fill="url(#globe)" stroke="#85cdff" stroke-width="1.4"/>
+        <g id="meridians" stroke="url(#wire)" stroke-width="1" opacity=".72" fill="none"></g>
+        <path d="M-260 0A260 65 0 0 0 260 0" stroke="#a7f2ff" fill="none" stroke-width="1.8"/>
+        <circle cx="190" cy="44.4" r="6" fill="#7df5d8"/>
+        <circle cx="190" cy="44.4" r="11" fill="none" stroke="#7df5d8" opacity=".5"/>
+      </g>
+      <path fill="#b0ffec" d="M207 32l4 15 15 4-15 4-4 15-4-15-15-4 15-4zm303-9 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+    </svg>
+    <div class="row eyebrow"><svg class="i" aria-hidden="true"><use href="#compass"/></svg> Community board</div>
+    <h1>Web3 opportunities</h1>
+    <p>Find programs, save links and track your deadlines.</p>
+  </section>
+  <nav class="tabs" aria-label="Board views">
+    <button id="discover" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#compass"/></svg>Discover <span class="count" id="total"></span></button>
+    <button id="tracker" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>My tracker <span class="count" id="tracked">0</span></button>
+  </nav>
+  <p id="storage" hidden>Storage is unavailable. Changes will last only until this page closes or reloads.</p>
+  <div class="tools">
+    <div class="search">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input type="search" id="search" placeholder="Search by name or keyword" aria-label="Search by name or keyword">
+    </div>
+    <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+  </div>
+  <p class="sub" role="status" id="summary"></p>
+  <div id="grid"></div>
+  <div id="empty" hidden><h2></h2><p></p><button class="btn" type="button"></button></div>
+  <noscript>Enable JavaScript to browse and save opportunities.</noscript>
+</main>
+<footer class="sub">
+  <span>FaveAlpha · Your tracker is stored in this browser. Clearing site data removes it.</span>
+  <a class="textlink" href="https://github.com/Fave0124/FaveAlpha" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
+</div>
+<dialog id="editor" aria-labelledby="formTitle">
+<form id="form">
+  <div class="row between"><h2 id="formTitle">Add opportunity</h2><button type="button" class="square" id="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fields">
+    <label>Opportunity<input id="title" required maxlength="100" placeholder="e.g. Community video bounty" autocomplete="off"></label>
+    <label>Source link <span>· optional</span><input id="url" type="url" placeholder="https://" maxlength="2048" autocomplete="off" autocapitalize="none"></label>
+    <div class="pair">
+      <label>Category<select id="category"></select></label>
+      <label>Status<select id="stage"><option>Saved</option><option>In progress</option><option>Applied</option><option>Accepted</option><option>Closed</option></select></label>
+    </div>
+    <label>Deadline <span>· optional, local date</span><input id="date" type="date" min="2000-01-01" max="2200-12-31"></label>
+    <label>Notes <span>· optional</span><textarea rows="3" id="notes" maxlength="700" placeholder="Requirements, reward or exact closing time"></textarea></label>
+  </div>
+  <p class="sub">Saved in this browser only. Add a specific listing link and check the closing time on the source page.</p>
+  <button type="submit" id="saveItem" class="btn primary">Save to tracker</button>
+  <button type="button" id="remove" hidden>Remove from tracker</button>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+// Directory entries are source pages. Keep IDs stable so bookmarks survive updates.
+// Check the organizer's page before adding a new entry. Do not include personal data.
+const directory = [
+  {id:'st-content',org:'Superteam Earn',mark:'ST',title:'Creator bounties',category:'Creators',
+    url:'https://superteam.fun/earn/category/content/',
+    text:'Browse video, writing and design briefs. Check the format and judging criteria for each submission.'},
+  {id:'arb-ambassador',org:'Arbitrum',mark:'AR',title:'Ambassador program',category:'Ambassadors',
+    url:'https://arbitrum.foundation/ambassador',
+    text:'Explore ways to represent Arbitrum through tutorials, local events and community education.'},
+  {id:'sol-jobs',org:'Solana',mark:'SO',title:'Ecosystem jobs',category:'Jobs',
+    url:'https://jobs.solana.com/jobs',
+    text:'Search teams building on Solana by keyword or location. Check country restrictions on remote roles.'},
+  {id:'st-ng',org:'Superteam Nigeria',mark:'NG',title:'Nigeria opportunities',category:'Creators',
+    url:'https://superteam.fun/earn/regions/nigeria/',
+    text:'Explore Nigeria-focused bounties, projects and grants. Look for a brief that matches your skills.'},
+  {id:'eth-esp',org:'Ethereum Foundation',mark:'EF',title:'Ecosystem Support Program',category:'Grants',
+    url:'https://esp.ethereum.foundation/',
+    text:'Review funding priorities and application guidance for projects building Ethereum public goods.'},
+  {id:'link-community',org:'Chainlink',mark:'CL',title:'Community advocates',category:'Ambassadors',
+    url:'https://chain.link/community',
+    text:'Read about the advocate program, community meetups and ways to support local developers.'},
+  {id:'arb-careers',org:'Arbitrum Foundation',mark:'AF',title:'Foundation careers',category:'Jobs',
+    url:'https://arbitrum.foundation/careers',
+    text:'Check the foundation’s current roles and read the experience and location requirements for each team.'},
+  {id:'sol-grants',org:'Solana Foundation',mark:'SF',title:'Grants and funding',category:'Grants',
+    url:'https://solana.org/grants-funding',
+    text:'Compare grant options and requests for proposals before preparing a project plan and budget.'}
+];
+const colors = {Creators:'peach', Ambassadors:'ice', Jobs:'green', Grants:'lilac'};
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+for(let n=-8;n<=8;n++){
+  const angle = n*Math.PI/18;
+  const ellipse = document.createElementNS(NS,'ellipse');
+  ellipse.setAttribute('cy',String(126*Math.sin(angle)));
+  ellipse.setAttribute('rx',String(126*Math.cos(angle)));
+  ellipse.setAttribute('ry',String(6*Math.cos(angle)));
+  $('meridians').append(ellipse);
+  if(n>=0){
+    const meridian = document.createElementNS(NS,'ellipse');
+    meridian.setAttribute('rx',String(Math.max(.4,126*Math.sin(angle))));
+    meridian.setAttribute('ry','126');
+    $('meridians').append(meridian);
+  }
+}
+function el(tag,cl='',text=''){
+  const node=document.createElement(tag);
+  node.className=cl;
+  node.textContent=text;
+  return node;
+}
+function icon(name){
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','i');
+  svg.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(NS,'use');
+  use.setAttribute('href','#'+name);
+  svg.append(use);
+  return svg;
+}
+function sourceURL(value){
+  try{
+    const url=new URL(value);
+    if(url.protocol==='https:' && !url.username && !url.password) return url;
+  }catch{}
+  return null;
+}
+// No backend. Storage failure leaves the current session usable.
+const key='favealpha.tracker.v1';
+let records=[];
+function readRecords(){
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!Array.isArray(data))throw Error('Invalid tracker');
+    records=data.filter(r=>r && typeof r.id==='string' && typeof r.title==='string' &&
+      Object.prototype.hasOwnProperty.call(colors,r.category) && typeof r.stage==='string' &&
+      typeof r.notes==='string' && typeof r.url==='string' &&
+      typeof r.date==='string' && (!r.date || (/^\d{4}-\d\d-\d\d$/.test(r.date)&&Number.isFinite(Date.parse(r.date)) )));
+  }catch{$('storage').hidden=false}
+}
+readRecords();
+let view='discover',filter='All',editing=null,origin=null,timer;
+function toast(message){
+  $('toast').textContent=message;
+  $('toast').hidden=false;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{$('toast').hidden=true},3000);
+}
+function persist(message){
+  try{
+    localStorage.setItem(key,JSON.stringify(records));
+    $('storage').hidden=true;
+  }catch{$('storage').hidden=false}
+  draw();
+  toast(message);
+}
+function choose(which){
+  view=which;
+  $('search').value='';
+  filter='All';
+  $('filters').scrollLeft=0;
+  draw();
+}
+$('discover').onclick=()=>choose('discover');
+$('tracker').onclick=()=>choose('tracker');
+$('add').onclick=()=>openEditor();
+$('search').oninput=draw;
+for(const cat of ['All',...Object.keys(colors)]){
+  const b=el('button','chip',cat);
+  b.onclick=()=>{filter=cat;draw()};
+  $('filters').append(b);
+  if(cat!=='All')$('category').append(new Option(cat,cat));
+}
+function dateInfo(r){
+  const bar=el('div','date row');
+  bar.append(icon('calendar'));
+  if(!r.date){bar.append('No deadline set');return bar}
+  // Compare calendar days without timezone-dependent parsing of date-only strings.
+  const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const stamp=Date.parse(r.date+'T00:00:00Z');
+  const days=Math.round((stamp-today)/86400000);
+  const date=new Date(stamp).toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+  let prefix='Deadline';
+  if(['Saved','In progress'].includes(r.stage)){
+    if(days<=3)bar.classList.add('due');
+    prefix=days<0?'Deadline passed':days===0?'Due today':days===1?'Due tomorrow':days<=7?'Due in '+days+' days':'Deadline';
+  }
+  bar.append(prefix+' · '+date);
+  return bar;
+}
+function card(r,personal){
+  const article=el('article','card '+colors[r.category]);
+  const url=sourceURL(r.url);
+  const heading=el('div','row between'),identity=el('div','identity');
+  const label=el('div'),name=personal?r.category:r.org;
+  label.append(el('div','org',name),el('div','domain',url?url.hostname:'Personal entry'));
+  identity.append(el('span','avatar',personal?r.category.slice(0,2).toUpperCase():r.mark),label);
+  const existing=personal?r:records.find(i=>i.source===r.id);
+  const action=el('button','square'+(existing&&!personal?' saved':''));
+  const verb=personal?'Edit':existing?'Edit saved entry for':'Track';
+  action.setAttribute('aria-label',verb+' '+r.title);
+  action.title=verb+' '+r.title;
+  action.append(icon(personal?'edit':'bookmark'));
+  action.onclick=()=>openEditor(existing,personal?null:r);
+  heading.append(identity,action);
+  const body=el('div');
+  body.append(el('h2','',r.title));
+  const copy=personal?r.notes:r.text;
+  if(copy)body.append(el('p','desc',copy));
+  article.append(heading,body);
+  if(personal)article.append(dateInfo(r));
+  const bottom=el('div','base');
+  bottom.append(el('span',personal?'status':'type',personal?r.stage:r.category));
+  if(url){
+    const a=el('a','',personal?'Open link':'View source');
+    a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-label',a.textContent+' for '+r.title);
+    a.append(icon('arrow'));bottom.append(a);
+  }else{
+    const edit=el('button','textlink','Add link');
+    edit.onclick=()=>openEditor(r);
+    bottom.append(edit);
+  }
+  article.append(bottom);
+  return article;
+}
+function draw(){
+  const personal=view==='tracker';
+  $('tracker').setAttribute('aria-pressed',String(personal));
+  $('discover').setAttribute('aria-pressed',String(!personal));
+  $('total').textContent=directory.length;
+  $('tracked').textContent=records.length;
+  for(const item of $('filters').children)item.setAttribute('aria-pressed',String(item.textContent===filter));
+  const term=$('search').value.toLowerCase().trim();
+  const data=personal?records:directory;
+  const items=data.filter(r=>(filter==='All'||filter===r.category) &&
+    [r.org,r.title,r.category,r.text,r.notes,r.stage,r.url].join(' ').toLowerCase().includes(term));
+  if(personal)items.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+  const noun=personal?(items.length===1?'entry':'entries'):(items.length===1?'source':'sources');
+  $('summary').textContent=items.length+' '+noun+' · '+(personal?'Earliest deadline first. Tap the pencil to edit.':'Check each source for open dates and eligibility.');
+  $('grid').textContent='';
+  $('grid').append(...items.map(r=>card(r,personal)));
+  $('empty').hidden=items.length>0;
+  if(!items.length){
+    const fresh=personal&&!records.length;
+    const [title,explain,btn]=$('empty').children;
+    title.textContent=fresh?'Your tracker is empty':'No matches';
+    explain.textContent=fresh?'Tap a bookmark in Discover or add an opportunity from another site.':'Try a different search or category.';
+    btn.textContent=fresh?'Browse sources':'Clear filters';
+    btn.onclick=()=>choose(fresh?'discover':view);
+  }
+}
+function openEditor(entry=null,source=null){
+  editing=entry;
+  origin=source;
+  $('form').reset();
+  $('title').setCustomValidity('');$('url').setCustomValidity('');
+  $('formTitle').textContent=entry?'Edit opportunity':source?'Track opportunity':'Add opportunity';
+  $('title').value=entry?.title || source?.title || '';
+  $('category').value=entry?.category || source?.category || (filter==='All'?'Creators':filter);
+  $('url').value=entry?entry.url:source?.url||'';
+  $('date').value=entry?.date||'';
+  $('stage').value=entry?.stage||'Saved';
+  $('notes').value=entry?.notes||'';
+  $('saveItem').textContent=entry?'Save changes':'Save to tracker';
+  $('remove').hidden=!entry;
+  $('editor').showModal();
+  $('editor').scrollTop=0;
+}
+$('close').onclick=()=>$('editor').close();
+$('title').oninput=()=>$('title').setCustomValidity('');
+$('url').oninput=()=>$('url').setCustomValidity('');
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('title').value.trim(),url=$('url').value.trim();
+  if(!title){$('title').setCustomValidity('Enter a title.');$('title').reportValidity();return}
+  if(url&&!sourceURL(url)){
+    $('url').setCustomValidity('Use an https:// link without a username or password.');
+    $('url').reportValidity();return;
+  }
+  const entry={id:editing?.id||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),
+    source:editing?.source||origin?.id||'',title,url,category:$('category').value,stage:$('stage').value,
+    date:$('date').value,notes:$('notes').value.trim()};
+  records=[entry,...records.filter(r=>r.id!==entry.id)];
+  $('editor').close();
+  view='tracker';filter='All';$('search').value='';$('filters').scrollLeft=0;
+  persist(editing?'Changes saved':'Added to My tracker');
+  $('tracker').scrollIntoView({block:'nearest'});
+};
+$('remove').onclick=()=>{
+  if(!editing || !confirm('Remove “'+editing.title+'” and its notes from this browser?'))return;
+  records=records.filter(r=>r.id!==editing.id);
+  $('editor').close();
+  persist('Removed from My tracker');
+};
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){readRecords();draw()}});
+window.addEventListener('pageshow',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();
+</script>
+</body>
+</html>
